@@ -1,114 +1,121 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selamat Natal, Sayang</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #5c1623, #1b0b10 75%);
-      font-family: 'Georgia', serif;
-      color: #fff6f0;
-      overflow: hidden;
-      padding: 20px;
-    }
-    .card {
-      position: relative;
-      z-index: 2;
-      max-width: 440px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 223, 186, 0.35);
-      border-radius: 24px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: muncul 1.2s ease-out;
-    }
-    .tree { font-size: 48px; margin-bottom: 10px; }
-    h1 {
-      font-size: 28px;
-      color: #ffd89b;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-    }
-    p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: #fbeee6;
-      margin-bottom: 22px;
-    }
-    button {
-      background: linear-gradient(135deg, #d62839, #f77f00);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    button:hover { transform: scale(1.04); opacity: 0.95; }
-    #pesan-rahasia {
-      display: none;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px dashed rgba(255, 216, 155, 0.4);
-      font-style: italic;
-      color: #ffe5b4;
-    }
-    .snow {
-      position: fixed;
-      top: -12px;
-      color: rgba(255, 255, 255, 0.85);
-      pointer-events: none;
-      z-index: 1;
-      animation: jatuh linear forwards;
-    }
-    @keyframes muncul {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes jatuh {
-      to { transform: translateY(105vh) rotate(360deg); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{
+    min-height:100vh;
+    background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200') center/cover no-repeat;
+    display:flex;justify-content:center;align-items:center;
+    padding:20px;overflow:hidden;color:white;text-align:center;
+  }
+  .card{
+    background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.3);border-radius:25px;
+    padding:40px 30px;max-width:500px;width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:2;
+  }
+  h1{font-size:42px;color:#ffdf6b;text-shadow:0 0 15px rgba(255,0,0,.8);margin-bottom:10px}
+  .pesan{
+    font-size:17px;line-height:1.7;background:rgba(0,0,0,.3);
+    padding:20px;border-radius:15px;margin:25px 0;min-height:120px;
+    white-space:pre-line;text-align:left;
+  }
+  button{
+    background:#d62828;color:white;border:none;padding:15px 35px;
+    border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;
+    box-shadow:0 0 20px rgba(214,40,40,.7);animation:denyut 1.2s infinite;
+  }
+  @keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  #isiPesan{display:none;opacity:0;transition:.5s}
+  .salju{position:absolute;top:-10px;color:white;animation:jatuh linear infinite;z-index:1}
+  @keyframes jatuh{to{transform:translateY(110vh)}}
+  .kursor::after{content:'|';animation:kedip .7s infinite}
+  @keyframes kedip{0%,100%{opacity:1}50%{opacity:0}}
+  #tombolMusik{
+    position:fixed;bottom:20px;right:20px;z-index:10;
+    width:50px;height:50px;padding:0;border-radius:50%;
+    font-size:22px;display:none;animation:none;
+  }
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="tree">🎄✨</div>
-    <h1>Selamat Natal, Sayang</h1>
-    <p>
-      Di malam yang hangat ini, aku cuma mau bilang betapa bersyukurnya punya kamu.
-      Semoga cinta kita makin kuat dan setiap harimu penuh damai.
-    </p>
-    <button type="button" onclick="bukaPesan()">Buka Pesan Spesial</button>
-    <div id="pesan-rahasia">
-      “Hadiah Natal terbaikku bukan di bawah pohon, tapi kamu yang selalu ada di sisiku.” ❤️
-    </div>
-  </main>
 
-  <script>
-    function bukaPesan() {
-      document.getElementById('pesan-rahasia').style.display = 'block';
-    }
-    setInterval(() => {
-      const flake = document.createElement('div');
-      flake.className = 'snow';
-      flake.textContent = Math.random() > 0.5 ? '❄' : '✦';
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.fontSize = (12 + Math.random() * 14) + 'px';
-      const durasi = 5 + Math.random() * 6;
-      flake.style.animationDuration = durasi + 's';
-      document.body.appendChild(flake);
-      setTimeout(() => flake.remove(), durasi * 1000);
-    }, 220);
-  </script>
+<!-- MUSIK: ganti music.mp3 sama file lagu kakak -->
+<audio id="musik" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="tombolMusik" onclick="toggleMusik()">🎵</button>
+
+<!-- MENU AWAL -->
+<div class="card" id="menuAwal">
+  <div style="font-size:70px">🎁</div>
+  <h1>Haii!</h1>
+  <p style="margin:15px 0 30px">Ada pesan buat kamu nih...</p>
+  <button onclick="bukaPesan()">Klik Ini ✨</button>
+</div>
+
+<!-- ISI PESAN -->
+<div class="card" id="isiPesan">
+  <div style="font-size:50px">🎄🎅✨</div>
+  <h1>Merry Christmas!</h1>
+  <p>Selamat Natal 2026</p>
+  <div class="pesan"><span id="teksKetik" class="kursor"></span></div>
+  <p id="dari" style="display:none">Dari: <b>Nama Kakak</b> ❤️</p>
+</div>
+
+<script>
+  // ===== ISI PESAN KAKAK DI SINI =====
+  const pesan = `Tulis pesan kakak di sini ya...
+
+Contoh: Semoga natal tahun ini penuh damai, sukacita, dan berkat buat kamu dan keluarga. Jangan lupa bahagia terus yaa!`;
+  // ===== SAMPAI SINI =====
+
+  const musik = document.getElementById('musik');
+
+  function bukaPesan(){
+    musik.play(); // musik What If I Call mulai di sini
+    document.getElementById('tombolMusik').style.display = 'block';
+    document.getElementById('menuAwal').style.display = 'none';
+    let isi = document.getElementById('isiPesan');
+    isi.style.display = 'block';
+    setTimeout(()=> isi.style.opacity = '1', 50);
+    ketik();
+  }
+
+  function toggleMusik(){
+    let btn = document.getElementById('tombolMusik');
+    if(musik.paused){ musik.play(); btn.textContent='🎵'; }
+    else { musik.pause(); btn.textContent='🔇'; }
+  }
+
+  function ketik(){
+    let i=0, el=document.getElementById('teksKetik');
+    let interval=setInterval(()=>{
+      el.textContent += pesan[i]; i++;
+      if(i>=pesan.length){
+        clearInterval(interval);
+        el.classList.remove('kursor');
+        document.getElementById('dari').style.display='block';
+      }
+    },45);
+  }
+
+  for(let i=0;i<60;i++){
+    let s=document.createElement('div');
+    s.className='salju'; s.innerHTML='❄';
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(Math.random()*15+10)+'px';
+    s.style.animationDuration=(Math.random()*5+4)+'s';
+    s.style.opacity=Math.random();
+    document.body.appendChild(s);
+  }
+</script>
 </body>
 </html>
 
