@@ -1,80 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Special For You</title>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.4/dist/sweetalert2.all.min.js"></script>
-    <link rel="stylesheet" href="https://files.dariku.my.id/dks205/s.css" />
-  </head>
-  <body">
-    <div class="preload">
-      <div></div>
-      <div></div>
-      <div></div>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Natal, Sayang</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #5c1623, #1b0b10 75%);
+      font-family: 'Georgia', serif;
+      color: #fff6f0;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 223, 186, 0.35);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: muncul 1.2s ease-out;
+    }
+    .tree { font-size: 48px; margin-bottom: 10px; }
+    h1 {
+      font-size: 28px;
+      color: #ffd89b;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #fbeee6;
+      margin-bottom: 22px;
+    }
+    button {
+      background: linear-gradient(135deg, #d62839, #f77f00);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    button:hover { transform: scale(1.04); opacity: 0.95; }
+    #pesan-rahasia {
+      display: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 216, 155, 0.4);
+      font-style: italic;
+      color: #ffe5b4;
+    }
+    .snow {
+      position: fixed;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      z-index: 1;
+      animation: jatuh linear forwards;
+    }
+    @keyframes muncul {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes jatuh {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="tree">🎄✨</div>
+    <h1>Selamat Natal, Sayang</h1>
+    <p>
+      Di malam yang hangat ini, aku cuma mau bilang betapa bersyukurnya punya kamu.
+      Semoga cinta kita makin kuat dan setiap harimu penuh damai.
+    </p>
+    <button type="button" onclick="bukaPesan()">Buka Pesan Spesial</button>
+    <div id="pesan-rahasia">
+      “Hadiah Natal terbaikku bukan di bawah pohon, tapi kamu yang selalu ada di sisiku.” ❤️
     </div>
-    <div class="container">
-      <div class="btn-c">
-        <button class="btn-start show">Klik Disini</button>
-        <button class="btn-next">Lanjut</button>
-        <button class="btn-message">Kirim Pesan</button>
-      </div>
-    </div>
+  </main>
 
-    <script src="https://files.dariku.my.id/dks205/s.js"></script>
-    <script>
-      // Teks pada cover
-      textOpening = "Special For You";
-
-      // File musik
-      musik = "";
-
-      // [OPSIONAL] isi background jika tidak ingin menggunakan bakground bawaan
-      background = "";
-
-      // Jika menggunakan 1 gambar, isi pada cover1 saja
-      // Atau isi semuanya jika ingin menggunakan 4 gambar
-      // Note: hanya bisa menggunakan 1 gambar atau 4 sekaligus
-      cover1 = "";
-      cover2 = "";
-      cover3 = "";
-      cover4 = "";
-
-      // Jika ingin menambahkan ucapan ikuti seperti contoh
-      konten = [
-        {
-          gambar: "File gambar",
-          ucapan: "Ucapan 1",
-        },
-        {
-          gambar: "File gambar",
-          ucapan: "Ucapan 2",
-        },
-        {
-          gambar: "File gambar",
-          ucapan: "Ucapan 3",
-        },
-      ];
-
-      // [OPSIONAL] Diawali 62
-      nomorWhatsapp = "";
-
-      var swalo = Swal.mixin({ allowOutsideClick: false, reverseButtons: true });
-      async function kirimPesan() {
-        klikA.play();
-        var { value: pesan } = await swalo.fire({ title: "Tulis pesan", input: "textarea", confirmButtonText: "Kirim" });
-        klikA.play();
-        if (pesan) {
-          await swalo.fire({ title: "Kirim pesannya ke wa aku ya" });
-          location.assign(`https://wa.me/${nomorWhatsapp}?text=${pesan}`);
-        } else {
-          await swalo.fire({ title: "Jangan dikosongin ya :)" });
-          kirimPesan();
-        }
-      }
-
-      isKlikAudio = 1;
-      DekaTutorial(konten, musik, textOpening, background, cover1, cover2, cover3, cover4, kirimPesan, isKlikAudio);
-    </script>
-  </body>
+  <script>
+    function bukaPesan() {
+      document.getElementById('pesan-rahasia').style.display = 'block';
+    }
+    setInterval(() => {
+      const flake = document.createElement('div');
+      flake.className = 'snow';
+      flake.textContent = Math.random() > 0.5 ? '❄' : '✦';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (12 + Math.random() * 14) + 'px';
+      const durasi = 5 + Math.random() * 6;
+      flake.style.animationDuration = durasi + 's';
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), durasi * 1000);
+    }, 220);
+  </script>
+</body>
 </html>
+
