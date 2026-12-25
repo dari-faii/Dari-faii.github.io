@@ -16,13 +16,13 @@
   .card{
     background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
     border:1px solid rgba(255,255,255,.3);border-radius:25px;
-    padding:40px 30px;max-width:500px;width:100%;
+    padding:35px 25px;max-width:500px;width:100%;
     box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:2;
   }
-  h1{font-size:42px;color:#ffdf6b;text-shadow:0 0 15px rgba(255,0,0,.8);margin-bottom:10px}
+  h1{font-size:40px;color:#ffdf6b;text-shadow:0 0 15px rgba(255,0,0,.8);margin:10px 0}
   .pesan{
     font-size:17px;line-height:1.7;background:rgba(0,0,0,.3);
-    padding:20px;border-radius:15px;margin:25px 0;min-height:120px;
+    padding:20px;border-radius:15px;margin:20px 0;min-height:110px;
     white-space:pre-line;text-align:left;
   }
   button{
@@ -41,79 +41,81 @@
     width:50px;height:50px;padding:0;border-radius:50%;
     font-size:22px;display:none;animation:none;
   }
+  #tombolIg{display:none;text-decoration:none}
+  #tombolIg button{
+    margin-top:20px;animation:none;
+    background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);
+  }
 </style>
 </head>
 <body>
 
-<!-- MUSIK: ganti music.mp3 sama file lagu kakak -->
+<!-- MUSIK WHAT IF I CALL -->
 <audio id="musik" loop>
   <source src="m4.mp3" type="audio/mpeg">
 </audio>
-
 <button id="tombolMusik" onclick="toggleMusik()">🎵</button>
 
 <!-- MENU AWAL -->
 <div class="card" id="menuAwal">
   <div style="font-size:70px">🎁</div>
-  <h1>spesial buat lesti🤏</h1>
+  <h1>sepesial buat lessti!</h1>
   <p style="margin:15px 0 30px">Ada pesan buat kamu nih...</p>
   <button onclick="bukaPesan()">Klik Ini ✨</button>
 </div>
 
 <!-- ISI PESAN -->
 <div class="card" id="isiPesan">
-<div>
-  <img src="g4.jpg" style="width:200px; border-radius:20px;">
-</div>
+  <!-- GAMBAR PANDA PENGGANTI SINTERKLAS -->
+  <img src="g4.jpg" style="width:200px;border-radius:20px;">
+  
   <h1>Merry Christmas!</h1>
-  <p>Selamat Natal 2026</p>
-  <div class="pesan"><span id="pesan" class="kursor"></span></div>
-  <p id="dari" style="display:none">Dari: <b>ufo</b> </p>
- <p id="dari" style="display:none">Dari: <b>ufo</b> </p>
+  <p>Selamat Natal 2026 🎄</p>
 
-<!-- TOMBOL KE IG -->
-<a id="tombolIg" href="https://www.instagram.com/lazz_fox?hvrq=MXczenl4a2pmZG1h" target="_blank" style="display:none; text-decoration:none;">
-  <button style="margin-top:20px; background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf); animation:none;">
-    Balas ke IG Aku 💌
-  </button>
-</a>
+  <div class="pesan"><span id="teksKetik" class="kursor"></span></div>
+
+  <p id="dari" style="display:none">Dari: <b>ufo</b> 👋</p>
+
+  <!-- TOMBOL BALAS KE IG -->
+  <a id="tombolIg" href="https://www.instagram.com/lazz_fox?dmpr=MXczenl4a2pmZG1h" target="_blank">
+    <button>Balas ke IG Aku 💌</button>
+  </a>
 </div>
 
 <script>
   // ===== ISI PESAN KAKAK DI SINI =====
-  const pesan = `semoga setelah natal tahun ini kedepanya makin menjadi jadi ya less ^^
+  const pesan = `semoga di natal tahun ini kedepanya makin menjadi jadi ya less ^^
  maksudnya kedepanya jadi lebih baik lagi ,terus apa ya jadi lebih tinggi mungkin ya kan lu katanya tinggi lu 150 ya ,terus apa ya ?ya intinya yang terbaik aja lah jos jis pokonya 🌚 
- marry Christmas lessti nah iya itu intinya 🗿,
- jangan lupa bahagia terus ya less ^^`;
+ marry Christmas lessti nah iya itu intinya 🗿,Jangan lupa bahagia terus yaa less ^^`;
   // ===== SAMPAI SINI =====
 
   const musik = document.getElementById('musik');
 
   function bukaPesan(){
-    musik.play(); // musik What If I Call mulai di sini
-    document.getElementById('tombolMusik').style.display = 'block';
-    document.getElementById('menuAwal').style.display = 'none';
-    let isi = document.getElementById('isiPesan');
-    isi.style.display = 'block';
-    setTimeout(()=> isi.style.opacity = '1', 50);
+    musik.play();
+    document.getElementById('tombolMusik').style.display='block';
+    document.getElementById('menuAwal').style.display='none';
+    let isi=document.getElementById('isiPesan');
+    isi.style.display='block';
+    setTimeout(()=>isi.style.opacity='1',50);
     ketik();
   }
 
   function toggleMusik(){
-    let btn = document.getElementById('tombolMusik');
-    if(musik.paused){ musik.play(); btn.textContent='🎵'; }
-    else { musik.pause(); btn.textContent='🔇'; }
+    let btn=document.getElementById('tombolMusik');
+    if(musik.paused){musik.play();btn.textContent='🎵';}
+    else{musik.pause();btn.textContent='🔇';}
   }
 
   function ketik(){
     let i=0, el=document.getElementById('teksKetik');
     let interval=setInterval(()=>{
-      el.textContent += pesan[i]; i++;
+      el.textContent+=pesan[i]; i++;
       if(i>=pesan.length){
         clearInterval(interval);
         el.classList.remove('kursor');
         document.getElementById('dari').style.display='block';
-document.getElementById('tombolIg').style.display='block';
+        document.getElementById('tombolIg').style.display='block';
       }
     },45);
   }
@@ -130,4 +132,3 @@ document.getElementById('tombolIg').style.display='block';
 </script>
 </body>
 </html>
-
